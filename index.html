@@ -1,28 +1,101 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="ru">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Emerald Forest v2 — QA</title>
-  <style>
-    body {
-      font-family: system-ui, sans-serif;
-      background: #10251c;
-      color: #e7f2eb;
-      display: grid;
-      place-content: center;
-      min-height: 100dvh;
-      margin: 0;
-      text-align: center;
-    }
-    h1 { color: #70d99d; }
-    .status { color: #a4cbb2; }
-  </style>
+ <meta charset="UTF-8"/>
+ <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+ <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%2326b878' d='M16 2 30 16 16 30 2 16Z'/%3E%3C/svg%3E"/>
+ <title>Изумрудный лес</title>
+  <script type="module" crossorigin src="./assets/index-BNUJVJ9B.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-CAxOBLKs.css">
 </head>
 <body>
-  <h1>Emerald Forest v2</h1>
-  <h2>QA Environment</h2>
-  <p class="status">Infrastructure test</p>
-  <p>Game release is not deployed yet.</p>
+ <div id="layout">
+  <main id="scene" aria-label="Игровое поле: стрелки или A/D, пробел для прыжка"></main>
+  <header id="hud" aria-label="Прогресс">
+   <div class="hud-group">
+    <div class="hud-panel location"><span class="game-icon" data-icon="tree" aria-hidden="true"></span><strong>Лес</strong></div>
+    <div class="hud-panel examples">
+     <span class="hud-label">Примеры</span>
+     <span class="hud-stat"><span class="game-icon" data-icon="scroll" aria-hidden="true"></span><strong id="progress">—/10</strong></span>
+    </div>
+   </div>
+   <div class="hud-group">
+    <div class="hud-panel resources">
+     <div><span class="hud-label">Ключи</span><span class="hud-stat"><span class="game-icon" data-icon="key" aria-hidden="true"></span><strong id="keys">—</strong></span></div>
+     <div><span class="hud-label">Монеты</span><span class="hud-stat"><span class="game-icon" data-icon="coin" aria-hidden="true"></span><strong id="wallet">—</strong></span></div>
+     <div><span class="hud-label">Изумруды</span><span class="hud-stat"><span class="game-icon" data-icon="gem" aria-hidden="true"></span><strong id="emeralds">—/3</strong></span></div>
+    </div>
+    <button id="menu" class="hud-panel hud-action" disabled><span class="game-icon" data-icon="menu" aria-hidden="true"></span><span class="hud-label">Меню</span></button>
+   </div>
+   <button id="shop-open" class="hud-panel hud-action" hidden><span class="game-icon" data-icon="shop" aria-hidden="true"></span><span class="hud-label">Магазин</span></button>
+  </header>
+  <nav id="controls" aria-label="Управление">
+   <div class="direction-controls">
+    <button data-action="left" aria-label="Влево"><span class="game-icon" data-icon="left" aria-hidden="true"></span></button>
+    <button data-action="right" aria-label="Вправо"><span class="game-icon" data-icon="right" aria-hidden="true"></span></button>
+   </div>
+   <div class="control-status">
+    <span id="checkpoint-status" role="status"></span>
+    <span id="status" aria-live="polite"></span>
+   </div>
+   <div class="right-controls">
+    <div class="ladder-controls">
+     <button data-action="up" aria-label="Вверх по лестнице"><span class="game-icon" data-icon="up" aria-hidden="true"></span></button>
+     <button data-action="down" aria-label="Вниз по лестнице"><span class="game-icon" data-icon="down" aria-hidden="true"></span></button>
+    </div>
+    <button data-action="jump" aria-label="Прыжок"><span class="game-icon" data-icon="jump" aria-hidden="true"></span></button>
+   </div>
+  </nav>
+  <section id="overlay" role="dialog" aria-modal="true" tabindex="-1" aria-labelledby="dialog-title">
+   <div id="dialog">
+    <h1 id="dialog-title">Изумрудный лес</h1>
+    <p id="message" aria-live="polite">Загрузка…</p>
+    <section id="results" hidden>
+     <div id="results-summary">
+      <p class="results-subtitle">Изумрудный лес пройден</p>
+      <p class="results-caption">Все десять заданий выполнены</p>
+      <dl class="results-metrics">
+       <div><dt>Примеры</dt><dd><span class="game-icon" data-icon="scroll" aria-hidden="true"></span><strong id="results-solved"></strong></dd></div>
+       <div><dt>Монеты</dt><dd><span class="game-icon" data-icon="coin" aria-hidden="true"></span><strong id="results-coins"></strong></dd></div>
+       <div><dt>Изумруды <small>коллекция</small></dt><dd><span class="game-icon" data-icon="gem" aria-hidden="true"></span><strong id="results-gems"></strong></dd></div>
+      </dl>
+      <p id="results-time"></p>
+      <p id="results-stats"></p>
+      <div class="results-actions"><button id="results-details-open">Посмотреть примеры</button><button id="results-new">Новое приключение</button><button id="results-menu">Главное меню</button></div>
+     </div>
+     <div id="results-details" hidden>
+      <p id="results-table-name"></p>
+      <div id="results-table" role="region" aria-label="Таблица решённых примеров" tabindex="0">
+       <table><thead><tr><th scope="col">№</th><th scope="col">Пример</th><th scope="col">Ошибки</th><th scope="col">Результат</th></tr></thead><tbody id="results-rows"></tbody></table>
+      </div>
+      <div class="results-actions"><button id="results-summary-back">← К итогам</button></div>
+     </div>
+    </section>
+    <section id="shop" hidden><p id="shop-balance"></p><div id="shop-list"></div><button id="shop-close">Назад</button></section>
+    <div id="picker"><label for="table">Таблица умножения </label><select id="table" aria-label="Таблица умножения"></select></div>
+    <div id="actions"><button id="continue" hidden>Продолжить</button><button id="new" disabled>Новое приключение</button><button id="reload" hidden>Загрузить сохранение</button></div>
+    <div id="menu-settings" aria-label="Настройки игры" hidden><small id="build-id" style="align-self:center;font-size:12px">v0.0.1 · 7a0d6b4 · #2</small>
+     <button id="audio-toggle" aria-label="Выключить звук" aria-pressed="true"><span class="game-icon" data-icon="sound" aria-hidden="true"></span><span id="audio-state">Звук включён</span></button>
+     <button id="fullscreen" aria-label="На весь экран" aria-pressed="false"><span class="game-icon" data-icon="expand" aria-hidden="true"></span><span id="fullscreen-state">На весь экран</span></button>
+    </div>
+    <p id="fullscreen-status" role="status"></p>
+    <div id="finish-rewards" hidden>
+     <p class="finish-intro">Ты добрался до финиша!<br>Но ещё не все сокровища найдены.</p>
+     <dl class="finish-counts">
+      <div><dt>Осталось монет</dt><dd><span class="game-icon" data-icon="coin" aria-hidden="true"></span><strong id="finish-coins"></strong></dd></div>
+      <div><dt>Осталось изумрудов</dt><dd><span class="game-icon" data-icon="gem" aria-hidden="true"></span><strong id="finish-gems"></strong></dd></div>
+     </dl>
+     <p>Хочешь поискать оставшиеся сокровища?</p>
+    </div>
+    <div id="boundary-actions" hidden><button id="boundary-back">Продолжить поиски</button><button id="boundary-next">Перейти дальше</button></div>
+    <div id="confirmation" hidden>
+     <p>Ты начнёшь путь с самого начала</p>
+     <p id="restart-warning" hidden>Прогресс текущего приключения будет сброшен. Накопленные монеты, изумруды и купленные костюмы сохранятся</p>
+     <button id="cancel">Отмена</button><button id="confirm">Да, начать заново</button>
+    </div>
+   </div>
+  </section>
+  <div id="victory" tabindex="-1" hidden role="status">✦ Победа! ✦<br>Изумрудный лес пройден</div>
+ </div>
 </body>
 </html>

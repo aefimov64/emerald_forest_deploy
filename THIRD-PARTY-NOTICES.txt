@@ -543,3 +543,21 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+
+
+Project music | Forest Journey
+------------------------------
+
+AI-generated instrumental music created specifically for Emerald Forest v2
+using OpenAI Sound / ChatGPT. Sketch created on 23 December 2026.
+Full composition prepared on 24 December 2026. No third-party music
+recordings were used. The OGG and MP3 files encode the same recording.
+
+Use is governed by the applicable OpenAI Terms of Use. Output may not
+be unique. Users must respect third-party rights. The software licenses
+above do not apply to this music.
+
+https://openai.com/policies/terms-of-use/
+https://openai.com/policies/eu-terms-of-use/
+https://openai.com/policies/service-terms/
+https://help.openai.com/en/articles/20001764-generating-sound-in-chatgpt-and-codex

@@ -5,8 +5,8 @@
  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%2326b878' d='M16 2 30 16 16 30 2 16Z'/%3E%3C/svg%3E"/>
  <title>Изумрудный лес</title>
-  <script type="module" crossorigin src="./assets/index-ChkPWREB.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-B-eUlsBw.css">
+  <script type="module" crossorigin src="./assets/index-B8xMwliP.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-C6X3UfMU.css">
 </head>
 <body>
  <div id="layout">
@@ -57,7 +57,7 @@
       <dl class="results-metrics">
        <div><dt>Примеры</dt><dd><span class="game-icon" data-icon="scroll" aria-hidden="true"></span><strong id="results-solved"></strong></dd></div>
        <div><dt>Монеты</dt><dd><span class="game-icon" data-icon="coin" aria-hidden="true"></span><strong id="results-coins"></strong></dd></div>
-       <div><dt>Изумруды <small>коллекция</small></dt><dd><span class="game-icon" data-icon="gem" aria-hidden="true"></span><strong id="results-gems"></strong></dd></div>
+       <div><dt>Изумруды <small>за приключение</small></dt><dd><span class="game-icon" data-icon="gem" aria-hidden="true"></span><strong id="results-gems"></strong></dd></div>
       </dl>
       <p id="results-time"></p>
       <p id="results-stats"></p>
@@ -74,13 +74,14 @@
     <section id="shop" hidden><p id="shop-balance"></p><div id="shop-list"></div><button id="shop-close">Назад</button></section>
     <div id="picker"><label for="table">Таблица умножения </label><select id="table" aria-label="Таблица умножения"></select></div>
     <div id="actions"><button id="continue" hidden>Продолжить</button><button id="new" disabled>Новое приключение</button><button id="reload" hidden>Загрузить сохранение</button></div>
-    <div id="menu-settings" aria-label="Настройки игры" hidden><small id="build-id" style="align-self:center;font-size:12px">v0.0.1 · 56aec19 · #5</small>
-     <div id="input-mode" role="group" aria-labelledby="input-label">
+    <div id="menu-settings" aria-label="Настройки игры" hidden><small id="build-id" style="align-self:center;font-size:12px">v0.0.1 · 9fd0018 · #6</small>
+     <div id="input-mode" hidden role="group" aria-labelledby="input-label">
       <span id="input-label">Управление</span>
       <button id="input-buttons" aria-pressed="true">Кнопки</button>
       <button id="input-gestures" aria-pressed="false">Стик и жесты</button>
      </div>
-     <button id="audio-toggle" aria-label="Выключить звук" aria-pressed="true"><span class="game-icon" data-icon="sound" aria-hidden="true"></span><span id="audio-state">Звук включён</span></button>
+     <button id="music-toggle" aria-label="Музыка" aria-pressed="true">Музыка <span aria-hidden="true">Вкл.</span></button>
+     <button id="audio-toggle" aria-label="Звуковые эффекты" aria-pressed="true"><span class="game-icon" data-icon="sound" aria-hidden="true"></span><span id="audio-state">Звуковые эффекты вкл.</span></button>
      <button id="fullscreen" aria-label="На весь экран" aria-pressed="false"><span class="game-icon" data-icon="expand" aria-hidden="true"></span><span id="fullscreen-state">На весь экран</span></button>
      <button id="debug-labels" aria-label="Метки объектов" aria-pressed="false" disabled>Метки выкл.</button>
     </div>
@@ -96,7 +97,7 @@
     <div id="boundary-actions" hidden><button id="boundary-back">Продолжить поиски</button><button id="boundary-next">Перейти дальше</button></div>
     <div id="confirmation" hidden>
      <p>Ты начнёшь путь с самого начала</p>
-     <p id="restart-warning" hidden>Прогресс текущего приключения будет сброшен. Накопленные монеты, изумруды и купленные костюмы сохранятся</p>
+     <p id="restart-warning" hidden>Прогресс текущего приключения будет сброшен. Накопленные монеты и купленные костюмы сохранятся. Изумруды можно собрать заново.</p>
      <button id="cancel">Отмена</button><button id="confirm">Да, начать заново</button>
     </div>
    </div>

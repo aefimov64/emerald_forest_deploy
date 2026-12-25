@@ -5,11 +5,11 @@
  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%2326b878' d='M16 2 30 16 16 30 2 16Z'/%3E%3C/svg%3E"/>
  <title>Изумрудный лес</title>
-  <script type="module" crossorigin src="./assets/index-9hl8V7TF.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-BGnY4GQr.css">
+  <script type="module" crossorigin src="./assets/index-Ch3nOOAd.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-2LMmomKE.css">
 </head>
 <body>
- <div id="layout">
+ <div id="layout" class="menu-open">
   <main id="scene" aria-label="Игровое поле: стрелки или A/D, пробел для прыжка"></main>
   <header id="hud" aria-label="Прогресс">
    <div class="hud-group">
@@ -23,7 +23,7 @@
     <div class="hud-panel resources">
      <div><span class="hud-label">Ключи</span><span class="hud-stat"><span class="game-icon" data-icon="key" aria-hidden="true"></span><strong id="keys">—</strong></span></div>
      <div><span class="hud-label">Монеты</span><span class="hud-stat"><span class="game-icon" data-icon="coin" aria-hidden="true"></span><strong id="wallet">—</strong></span></div>
-     <div><span class="hud-label">Изумруды</span><span class="hud-stat"><span class="game-icon" data-icon="gem" aria-hidden="true"></span><strong id="emeralds">—/3</strong></span></div>
+     <div><span class="hud-label">Изумруды</span><span class="hud-stat"><span class="game-icon" data-icon="gem" aria-hidden="true"></span><strong id="emeralds">—</strong></span></div>
     </div>
     <button id="menu" class="hud-panel hud-action" disabled><span class="game-icon" data-icon="menu" aria-hidden="true"></span><span class="hud-label">Меню</span></button>
    </div>
@@ -60,7 +60,7 @@
        <div><dt>Изумруды <small>за приключение</small></dt><dd><span class="game-icon" data-icon="gem" aria-hidden="true"></span><strong id="results-gems"></strong></dd></div>
       </dl>
       <p id="results-time"></p>
-      <p id="results-stats"></p>
+      <p id="results-stats"></p><p class="gem-total">Изумруды · Всего <strong id="results-balance"></strong></p>
       <div class="results-actions"><button id="results-details-open">Посмотреть примеры</button><button id="results-new">Новое приключение</button><button id="results-menu">Главное меню</button></div>
      </div>
      <div id="results-details" hidden>
@@ -72,18 +72,28 @@
      </div>
     </section>
     <section id="shop" hidden><p id="shop-balance"></p><div id="shop-list"></div><button id="shop-close">Назад</button></section>
-    <div id="picker"><label for="table">Таблица умножения </label><select id="table" aria-label="Таблица умножения"></select></div>
-    <div id="actions"><button id="continue" hidden>Продолжить</button><button id="new" disabled>Новое приключение</button><button id="reload" hidden>Загрузить сохранение</button></div>
-    <div id="menu-settings" aria-label="Настройки игры" hidden><small id="build-id" style="align-self:center;font-size:12px">v0.0.1 · 7f7011b · #8</small>
+    <div id="picker" hidden><label for="table">Таблица умножения </label><select id="table" aria-label="Таблица умножения"></select></div>
+    <div id="actions"><button id="continue" hidden>Продолжить</button><button id="new" disabled>Играть</button><button id="reload" hidden>Загрузить сохранение</button></div>
+    <div id="table-actions" hidden><button id="table-back">Назад</button><button id="choose">Далее</button></div>
+    <div id="quick-actions" hidden>
+     <button id="settings-open" aria-label="Настройки" title="Настройки">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true">
+       <path d="M10 2h4l.6 2.6 2 .9 2.4-1.3 2.8 3-1.4 2.3.8 2 2.3.5v3l-2.7.7-1 1.8.9 2-3 2.1-2.2-1.5-2 .5L13 23h-3l-.8-2.7-2-.9-2.2 1-2.5-2.8 1.2-2.3-.6-2L1 12.5V9l2.7-.6 1-1.8-.8-2L7 2.9l1.6 1.4 1-.3Z" transform="translate(1 1) scale(.9)"/>
+       <circle cx="12" cy="12" r="3.6"/>
+      </svg>
+     </button>
+     <button id="fullscreen" aria-label="На весь экран" aria-pressed="false"><span class="game-icon" data-icon="expand" aria-hidden="true"></span><span id="fullscreen-state" hidden>На весь экран</span></button>
+    </div>
+    <div id="menu-settings" aria-label="Настройки игры" hidden><small id="build-id" style="align-self:center;font-size:12px">v0.0.1 · 72a4da5 · #9</small>
+     <button id="music-toggle" aria-label="Музыка" aria-pressed="true">Музыка <span aria-hidden="true">Вкл.</span></button>
+     <button id="audio-toggle" aria-label="Звуковые эффекты" aria-pressed="true">Звуки <span id="audio-state" aria-hidden="true">Вкл.</span></button>
      <div id="input-mode" hidden role="group" aria-labelledby="input-label">
       <span id="input-label">Управление</span>
       <button id="input-buttons" aria-pressed="true">Кнопки</button>
       <button id="input-gestures" aria-pressed="false">Стик и жесты</button>
      </div>
-     <button id="music-toggle" aria-label="Музыка" aria-pressed="true">Музыка <span aria-hidden="true">Вкл.</span></button>
-     <button id="audio-toggle" aria-label="Звуковые эффекты" aria-pressed="true"><span class="game-icon" data-icon="sound" aria-hidden="true"></span><span id="audio-state">Звуковые эффекты вкл.</span></button>
-     <button id="fullscreen" aria-label="На весь экран" aria-pressed="false"><span class="game-icon" data-icon="expand" aria-hidden="true"></span><span id="fullscreen-state">На весь экран</span></button>
-     <button id="debug-labels" aria-label="Метки объектов" aria-pressed="false" disabled>Метки выкл.</button>
+     <button id="debug-labels" aria-label="Метки объектов" aria-pressed="false" disabled hidden>Метки выкл.</button>
+     <button id="settings-back">Назад</button>
     </div>
     <p id="fullscreen-status" role="status"></p>
     <div id="finish-rewards" hidden>
@@ -96,8 +106,7 @@
     </div>
     <div id="boundary-actions" hidden><button id="boundary-back">Продолжить поиски</button><button id="boundary-next">Перейти дальше</button></div>
     <div id="confirmation" hidden>
-     <p>Ты начнёшь путь с самого начала</p>
-     <p id="restart-warning" hidden>Прогресс текущего приключения будет сброшен. Накопленные монеты и купленные костюмы сохранятся. Изумруды можно собрать заново.</p>
+     <p id="restart-warning">Ты начнёшь путь заново. Монеты, изумруды и костюмы сохранятся</p>
      <button id="cancel">Отмена</button><button id="confirm">Да, начать заново</button>
     </div>
    </div>
